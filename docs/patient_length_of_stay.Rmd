@@ -24,3 +24,4 @@ This document describes `scripts/patient_length_of_stay.R`, which summarizes syn
 source("../scripts/patient_length_of_stay.R")
 results <- summarize_los()
 knitr::kable(results)
+```
