@@ -1,0 +1,26 @@
+---
+title: "Patient Length of Stay (Synthetic) Documentation"
+output: html_document
+---
+
+AI Assistance Declaration: I used Gemini for R Markdown section layout and code-block formatting suggestions. Prompts used: See Appendix_AI_Prompts.md. I verified outputs using RStudio/Posit Cloud preview and manual checks. All final calculations are done by myself. I am responsible for the accuracy and originality of this work.
+
+# Purpose
+
+This document describes `scripts/patient_length_of_stay.R`, which summarizes synthetic hospital length-of-stay (LOS) records by department for BDA400 coursework.
+
+## Inputs
+
+- **Optional CSV (`data/synthetic_los.csv`):** Columns `patient_id`, `department`, and `los_days`.
+- **Fallback synthetic data:** If no CSV is present, the script generates 100 synthetic rows using a fixed seed (`set.seed(400)`).
+
+## Outputs
+
+- **Summary CSV (`output/los_summary.csv`):** Department-level counts, mean LOS, and median LOS.
+
+## Code Example
+
+```r
+source("../scripts/patient_length_of_stay.R")
+results <- summarize_los()
+knitr::kable(results)
